@@ -1,0 +1,107 @@
+{
+  "sap.app": {
+    "id": "trainingHoursGlanceCard",
+    "type": "card",
+    "title": "Training Hours At a Glance",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+  "sap.ui": { "technology": "UI5" },
+  "sap.card": {
+    "type": "Analytical",
+    "header": {
+      "type": "Numeric",
+      "title": "2026 Training Hours",
+      "subTitle": "Spent · Planned Remaining · Entitled",
+      "unitOfMeasurement": "HRS",
+      "mainIndicator": {
+        "number": "49.5",
+        "unit": "h",
+        "trend": "Up",
+        "state": "Good"
+      },
+      "details": "49.5 h spent out of 73.5 h total commitment",
+      "sideIndicators": [
+        {
+          "title": "Planned Remaining",
+          "number": "24",
+          "unit": "h",
+          "state": "None"
+        },
+        {
+          "title": "Entitled / Year",
+          "number": "22.8",
+          "unit": "h",
+          "state": "Critical"
+        }
+      ]
+    },
+    "content": {
+      "chartType": "stacked_bar",
+      "data": {
+        "json": {
+          "data": [
+            {
+              "year": "2024",
+              "spent": 103.8,
+              "remaining": 0,
+              "entitled": 22.8
+            },
+            {
+              "year": "2025",
+              "spent": 275.62,
+              "remaining": 0,
+              "entitled": 22.8
+            },
+            {
+              "year": "2026",
+              "spent": 49.5,
+              "remaining": 24,
+              "entitled": 22.8
+            }
+          ]
+        },
+        "path": "/data"
+      },
+      "chartProperties": {
+        "legend": {
+          "visible": true,
+          "position": "bottom"
+        },
+        "plotArea": {
+          "colorPalette": ["#0070F2", "#91C8F6", "#F0AB00"],
+          "dataLabel": {
+            "visible": true,
+            "hideWhenOverlap": true
+          }
+        },
+        "categoryAxis": {
+          "title": { "visible": false }
+        },
+        "valueAxis": {
+          "title": { "visible": true, "text": "Hours" }
+        },
+        "title": { "visible": false }
+      },
+      "measures": [
+        { "name": "Hours Spent",      "value": "{spent}"     },
+        { "name": "Planned Remaining","value": "{remaining}" },
+        { "name": "Entitled",         "value": "{entitled}"  }
+      ],
+      "dimensions": [
+        { "name": "Year", "value": "{year}" }
+      ],
+      "feeds": [
+        {
+          "type": "Dimension",
+          "uid": "categoryAxis",
+          "values": ["Year"]
+        },
+        {
+          "type": "Measure",
+          "uid": "valueAxis",
+          "values": ["Hours Spent", "Planned Remaining", "Entitled"]
+        }
+      ]
+    }
+  }
+}
