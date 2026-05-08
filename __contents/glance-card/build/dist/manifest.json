@@ -2,84 +2,69 @@
 	"sap.app": {
 		"id": "trainingHoursGlanceCard",
 		"type": "card",
-		"title": "Training Hours At a Glance",
+		"title": "{{CARD_TITLE}}",
 		"applicationVersion": {
 			"version": "1.0.0"
-		}
+		},
+		"i18n": "i18n/i18n.properties"
 	},
 	"sap.ui": {
 		"technology": "UI5"
 	},
 	"sap.card": {
 		"type": "Analytical",
+		"configuration": {
+			"destinations": {
+				"trainingApi": {
+					"name": "just_a_clone",
+					"defaultUrl": "https://flexso-consumer-devtrt-dev.cfapps.eu10.hana.ondemand.com/training-reports"
+				}
+			}
+		},
 		"header": {
-			"type": "Numeric",
-			"title": "2026 Training Hours",
-			"subTitle": "Spent · Planned Remaining · Entitled",
-			"unitOfMeasurement": "HRS",
-			"mainIndicator": {
-				"number": "49.5",
-				"unit": "h",
-				"trend": "Up",
-				"state": "Good"
+			"title": "{{CARD_TITLE}}",
+			"subTitle": "{{CARD_SUBTITLE}}",
+			"icon": {
+				"src": "sap-icon://learning-assistant"
 			},
-			"details": "49.5 h spent out of 73.5 h total commitment",
-			"sideIndicators": [
+			"actions": [
 				{
-					"title": "Planned Remaining",
-					"number": "24",
-					"unit": "h",
-					"state": "None"
-				},
-				{
-					"title": "Entitled / Year",
-					"number": "22.8",
-					"unit": "h",
-					"state": "Critical"
+					"type": "Navigation",
+					"parameters": {
+						"url": "https://flexso-consumer-dev.launchpad.cfapps.eu10.hana.ondemand.com/site?siteId=c527b1f3-011c-44f0-9e42-0374d6614bdf#trt-display?sap-ui-app-id-hint=fcb76296-3bd5-4183-9ab9-17e259c977d9_com.flexso.trt",
+						"target": "_blank"
+					}
 				}
 			]
 		},
 		"content": {
-			"chartType": "stacked_bar",
+			"chartType": "StackedBar",
+			"popover": {
+				"active": true
+			},
 			"data": {
-				"json": {
-					"data": [
-						{
-							"year": "2024",
-							"spent": 103.8,
-							"remaining": 0,
-							"entitled": 22.8
-						},
-						{
-							"year": "2025",
-							"spent": 275.62,
-							"remaining": 0,
-							"entitled": 22.8
-						},
-						{
-							"year": "2026",
-							"spent": 49.5,
-							"remaining": 24,
-							"entitled": 22.8
-						}
-					]
+				"request": {
+					"url": "{{destinations.trainingApi}}/training-reports",
+					"withCredentials": true
 				},
-				"path": "/data"
+				"path": "/"
 			},
 			"chartProperties": {
-				"legend": {
-					"visible": true,
-					"position": "bottom"
+				"title": {
+					"visible": false
+				},
+				"legendGroup": {
+					"position": "bottom",
+					"alignment": "topLeft"
 				},
 				"plotArea": {
 					"colorPalette": [
-						"#0070F2",
+						"#0064D9",
 						"#91C8F6",
-						"#F0AB00"
+						"#E76500"
 					],
 					"dataLabel": {
-						"visible": true,
-						"hideWhenOverlap": true
+						"visible": false
 					}
 				},
 				"categoryAxis": {
@@ -89,26 +74,22 @@
 				},
 				"valueAxis": {
 					"title": {
-						"visible": true,
-						"text": "Hours"
+						"visible": false
 					}
-				},
-				"title": {
-					"visible": false
 				}
 			},
 			"measures": [
 				{
-					"name": "Hours Spent",
-					"value": "{spent}"
+					"name": "Spent Hours",
+					"value": "{spentHours}"
 				},
 				{
-					"name": "Planned Remaining",
-					"value": "{remaining}"
+					"name": "Planned Hours",
+					"value": "{plannedHours}"
 				},
 				{
-					"name": "Entitled",
-					"value": "{entitled}"
+					"name": "Entitled Hours",
+					"value": "{entitledHours}"
 				}
 			],
 			"dimensions": [
@@ -129,9 +110,9 @@
 					"type": "Measure",
 					"uid": "valueAxis",
 					"values": [
-						"Hours Spent",
-						"Planned Remaining",
-						"Entitled"
+						"Spent Hours",
+						"Planned Hours",
+						"Entitled Hours"
 					]
 				}
 			]

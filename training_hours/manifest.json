@@ -13,13 +13,19 @@
   "sap.ui": {
     "technology": "UI5"
   },
+  "sap.workzone": {
+    "defaultSize": {
+      "rows": 4,
+      "columns": 2
+    }
+  },
   "sap.card": {
     "type": "Analytical",
     "configuration": {
       "destinations": {
         "trainingApi": {
           "name": "just_a_clone",
-          "defaultUrl": "https://flexso-consumer-devtrt-dev.cfapps.eu10.hana.ondemand.com"
+          "defaultUrl": "https://flexso-consumer-devtrt-dev.cfapps.eu10.hana.ondemand.com/training-reports"
         }
       }
     },
@@ -34,7 +40,7 @@
       "chartType": "column",
       "data": {
         "request": {
-          "url": "{{destinations.trainingApi}}/srv/training-reports",
+          "url": "{{destinations.trainingApi}}/training-reports",
           "withCredentials": true
         },
         "path": "/"

@@ -4,7 +4,8 @@
 	"sap.artifact": {
 		"id": "trainingHoursGlanceCard",
 		"type": "card",
-		"title": "Training Hours At a Glance",
+		"title": "{{CARD_TITLE}}",
+		"i18n": "i18n/i18n.properties",
 		"artifactVersion": {
 			"version": "1.0.0"
 		}
